@@ -10,6 +10,7 @@ namespace Inventory
     public class InventoryController : MonoBehaviour, IInventoryController
     {
         [SerializeField] private int maxSlots = 20;
+        public int MaxSlots => maxSlots;
 
         private readonly List<ItemStack> _stacks = new();
         public IReadOnlyList<ItemStack> Stacks => _stacks;
@@ -37,11 +38,14 @@ namespace Inventory
             ItemStack existing = _stacks.FirstOrDefault(i => i.Data == item);
 
             if (existing != null)
-                existing.Add(count);
+            {
+                existing.Add(count);   
+            }
             else
+            {
                 _stacks.Add(new ItemStack(item, count));
-
-            OnInventoryChanged?.Invoke();
+                OnInventoryChanged?.Invoke();
+            }
         }
         
         public void AddItemToStack(ItemStack stack, int count = 1)
@@ -50,8 +54,6 @@ namespace Inventory
                 throw new InvalidOperationException("Stack is not defined");
             
             stack.Add(count);
-            
-            OnInventoryChanged?.Invoke();
         }
 
         public void AddStack(ItemStack stack)
@@ -80,11 +82,13 @@ namespace Inventory
                 return false;
             
             stack.Remove(count);
+
+            if (stack.Amount > 0) 
+                return true;
             
-            if(stack.Amount <= 0)
-                _stacks.Remove(stack);
-            
+            _stacks.Remove(stack);   
             OnInventoryChanged?.Invoke();
+            
             return true;
         }
 
@@ -94,6 +98,7 @@ namespace Inventory
                 throw new InvalidOperationException("Can't remove stack");
             
             _stacks.Remove(stack);
+            OnInventoryChanged?.Invoke();
         }
 
         private ItemStack GetStackByItem(ItemData stack)

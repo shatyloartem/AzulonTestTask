@@ -7,6 +7,7 @@ namespace Inventory.Interfaces
     public interface IInventoryController
     {
         public IReadOnlyList<ItemStack> Stacks { get; }
+        public int MaxSlots { get; }
         
         public event Action OnInventoryChanged;
         
