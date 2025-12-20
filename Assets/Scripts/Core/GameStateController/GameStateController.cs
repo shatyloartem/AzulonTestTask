@@ -1,8 +1,8 @@
 ﻿using System;
-using Core.Utilities;
+using Core.GameStateController.Utilities;
 using UnityEngine;
 
-namespace Core
+namespace Core.GameStateController
 {
     public class GameStateController : MonoBehaviour
     {

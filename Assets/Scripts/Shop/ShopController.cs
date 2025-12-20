@@ -1,6 +1,7 @@
 ﻿using System;
 using Core;
-using Core.Utilities;
+using Core.GameStateController;
+using Core.GameStateController.Utilities;
 using Inventory.Interfaces;
 using Shop.Data;
 using Shop.Interfaces;

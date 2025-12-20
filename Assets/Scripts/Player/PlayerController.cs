@@ -1,6 +1,7 @@
 ﻿using System;
 using Core;
-using Core.Utilities;
+using Core.GameStateController;
+using Core.GameStateController.Utilities;
 using UnityEngine;
 
 namespace Player

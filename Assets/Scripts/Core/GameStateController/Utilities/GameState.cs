@@ -1,4 +1,4 @@
-﻿namespace Core.Utilities
+﻿namespace Core.GameStateController.Utilities
 {
     public enum GameState
     {

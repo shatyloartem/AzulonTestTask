@@ -13,14 +13,16 @@ namespace Core
     public class GameContext : MonoBehaviour
     {
         [SerializeField] private InventoryController inventoryController;
-        [SerializeField] private GameStateController gameStateController;
+        [SerializeField] private GameStateController.GameStateController gameStateController;
         [SerializeField] private WalletController walletController;
-        
-        [SerializeField] private InventoryScreen inventoryScreen;
-        [SerializeField] private ShopScreen shopScreen;
+
         [SerializeField] private PlayerController playerController;
         [SerializeField] private ScreensController screensController;
         [SerializeField] private ShopController shopController;
+        
+        [SerializeField] private InventoryScreen inventoryScreen;
+        [SerializeField] private ShopScreen shopScreen;
+
         [SerializeField] private Factory bakery;
         [SerializeField] private Factory mill;
         [SerializeField] private Factory field;
@@ -29,13 +31,12 @@ namespace Core
         private void Awake()
         {
             inventoryController.Construct(gameStateController);
+            screensController.Construct(gameStateController);
+            shopController.Construct(inventoryController, walletController, gameStateController);
+            playerController.Construct(gameStateController);
             
             inventoryScreen.Construct(inventoryController);
             shopScreen.Construct(shopController, walletController);
-         
-            playerController.Construct(gameStateController);
-            screensController.Construct(gameStateController);
-            shopController.Construct(inventoryController, walletController, gameStateController);
             
             bakery.Construct(inventoryController);
             mill.Construct(inventoryController);
