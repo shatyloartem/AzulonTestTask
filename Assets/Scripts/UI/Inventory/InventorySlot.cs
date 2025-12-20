@@ -35,8 +35,11 @@ namespace UI.Inventory
             iconImage.sprite = _stack.Data.Icon;
             iconImage.gameObject.SetActive(true);
 
-            if (_stack.Amount <= 1) 
+            if (_stack.Amount <= 1)
+            {
+                amountText.gameObject.SetActive(false);
                 return;
+            }
             
             amountText.text = _stack.Amount.ToString();
             amountText.gameObject.SetActive(true);
