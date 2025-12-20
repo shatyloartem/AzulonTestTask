@@ -35,6 +35,9 @@ namespace Player
             playerMovement.SetActive(isActive);
             playerInteractor.SetActive(isActive);
             cameraController.SetActive(isActive);
+            
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
     }
 }

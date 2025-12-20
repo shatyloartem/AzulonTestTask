@@ -10,6 +10,8 @@ namespace Core
         
         public event Action<GameState> OnStateChanged;
 
+        private void Start() => OnStateChanged?.Invoke(CurrentState);
+
         public void SetState(GameState newState)
         {
             if(CurrentState == newState)

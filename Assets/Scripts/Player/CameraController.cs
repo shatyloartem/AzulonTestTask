@@ -13,13 +13,7 @@ namespace Player
 
         private float _xRotation;
         private bool _isActive = true;
-
-        private void Awake()
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-        }
-
+        
         private void Update()
         {
             if (!_isActive)

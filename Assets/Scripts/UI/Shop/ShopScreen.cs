@@ -1,0 +1,95 @@
+﻿using System.Collections.Generic;
+using Shop.Data;
+using Shop.Interfaces;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using Wallet.Enums;
+using Wallet.Interfaces;
+
+namespace UI.Shop
+{
+    public class ShopScreen : MonoBehaviour
+    {
+        [SerializeField] private RectTransform contentParent;
+        [SerializeField] private HorizontalLayoutGroup contentLayoutGroup;
+        [SerializeField] private ShopItemView shopItemPrefab;
+        [SerializeField] private TextMeshProUGUI title;
+        [SerializeField] private TextMeshProUGUI money;
+        
+        private IShopController _shopController;
+        private IWalletController _walletController;
+        private List<ShopItemView> _spawnedItems = new();
+
+        private float _minContentWidth;
+        
+        public void Construct(IShopController shopController, IWalletController walletController)
+        {
+            _shopController = shopController;
+            _walletController = walletController;
+            _minContentWidth = contentParent.sizeDelta.x;
+            
+            _shopController.OnShopOpened += Build;
+            _shopController.OnShopClosed += Clear;
+        }
+
+        #region Building
+
+        private void Build(ShopConfig config)
+        {
+            Clear();
+            
+            InstantiateItems(config);
+            SetTitle(config);
+            SetContentWidth(config);
+            SetMoneyAmount(config);
+        }
+
+        private void InstantiateItems(ShopConfig config)
+        {
+            foreach (ShopItemEntry item in config.items)
+            {
+                ShopItemView view = Instantiate(shopItemPrefab, contentParent);
+                view.Initialize(item, _walletController.GetCurrencySymbol(item.currency), PurchaseItem);
+                _spawnedItems.Add(view);
+            }
+        }
+        
+        private void SetTitle(ShopConfig config) => title.text = config.displayName;
+        
+        private void SetContentWidth(ShopConfig config)
+        {
+            float shopItemWidth = shopItemPrefab.GetComponent<RectTransform>().rect.width;
+            float newContentWidth = 
+                shopItemWidth * config.items.Length + 
+                contentLayoutGroup.spacing * (config.items.Length - 1);
+            
+            contentParent.sizeDelta = new Vector2(
+                x: Mathf.Max(_minContentWidth, newContentWidth),
+                y: contentParent.sizeDelta.y);            
+        }
+
+        private void SetMoneyAmount(ShopConfig config)
+        {
+            money.text = "";
+            foreach (CurrencyType currency in config.currenciesToShow) 
+                money.text += $"{_walletController.GetCurrencySymbol(currency)} {_walletController.GetAmount(currency)}\n";
+        }
+        
+        #endregion
+        
+        private void Clear()
+        {
+            foreach (ShopItemView item in _spawnedItems) 
+                Destroy(item.gameObject);
+            
+            _spawnedItems.Clear();
+        }
+
+        private void PurchaseItem(ShopItemEntry item)
+        {
+            _shopController.Buy(item);
+            SetMoneyAmount(_shopController.CurrentShopConfig);
+        }
+    }
+}

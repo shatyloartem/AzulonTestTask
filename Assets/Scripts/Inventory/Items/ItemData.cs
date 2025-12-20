@@ -20,13 +20,11 @@ namespace Items
 
         [Header("Gameplay")]
         [SerializeField] private ItemType type;
-        [SerializeField] private int price;
 
         public string Id => id;
         public string Name => itemName;
         public Sprite Icon => icon;
         public string Description => description;
         public ItemType Type => type;
-        public int Price => price;
     }
 }
