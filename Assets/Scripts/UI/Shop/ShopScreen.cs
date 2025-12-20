@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Shop.Data;
 using Shop.Interfaces;
 using TMPro;
@@ -16,10 +17,12 @@ namespace UI.Shop
         [SerializeField] private ShopItemView shopItemPrefab;
         [SerializeField] private TextMeshProUGUI title;
         [SerializeField] private TextMeshProUGUI money;
-        
+        [SerializeField] private KeyCode closeKey = KeyCode.Escape;
+
         private IShopController _shopController;
         private IWalletController _walletController;
-        private List<ShopItemView> _spawnedItems = new();
+        
+        private readonly List<ShopItemView> _spawnedItems = new();
 
         private float _minContentWidth;
         
@@ -32,6 +35,14 @@ namespace UI.Shop
             _shopController.OnShopOpened += Build;
             _shopController.OnShopClosed += Clear;
         }
+
+        private void Update()
+        {
+            if(Input.GetKeyDown(closeKey))
+                Close();
+        }
+
+        public void Close() => _shopController.CloseShop();
 
         #region Building
 
