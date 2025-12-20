@@ -1,3 +1,16 @@
 {
-	"name": "Inventory"
+    "name": "Inventory",
+    "rootNamespace": "",
+    "references": [
+        "GUID:366e435ab93f6284a8852ad9795f9c6a"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

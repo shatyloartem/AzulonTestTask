@@ -14,6 +14,7 @@ namespace Inventory.Interfaces
         public bool CanAdd(ItemData item);
         public bool CanAddStack();
         public bool Contains(ItemData item);
+        public bool Contains(ItemData item, int amount);
 
         public void AddItem(ItemData item, int count = 1);
         public void AddItemToStack(ItemStack stack, int count = 1);

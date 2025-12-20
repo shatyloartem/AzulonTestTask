@@ -1,0 +1,22 @@
+﻿using System;
+using Core.Utilities;
+using UnityEngine;
+
+namespace Core
+{
+    public class GameStateController : MonoBehaviour
+    {
+        public GameState CurrentState { get; private set; } = GameState.Gameplay;
+        
+        public event Action<GameState> OnStateChanged;
+
+        public void SetState(GameState newState)
+        {
+            if(CurrentState == newState)
+                return;
+            
+            CurrentState = newState;
+            OnStateChanged?.Invoke(CurrentState);
+        }
+    }
+}

@@ -1,5 +1,4 @@
-﻿using System;
-using Inventory;
+﻿using Inventory.Interfaces;
 using UnityEngine;
 
 namespace UI.Inventory
@@ -10,14 +9,14 @@ namespace UI.Inventory
         [SerializeField] private Transform contentParent;
         [SerializeField] private InventorySlot slotPrefab;
         
-        private InventoryController _inventoryController;
+        private IInventoryController _inventoryController;
 
         private InventorySlot[] _slots;
         
         private bool _isInitialized;
         private bool _isOpeningPending;
         
-        public void Construct(InventoryController inventoryController)
+        public void Construct(IInventoryController inventoryController)
         {
             _inventoryController = inventoryController;
             

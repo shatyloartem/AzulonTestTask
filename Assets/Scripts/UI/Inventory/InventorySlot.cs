@@ -1,6 +1,5 @@
 ﻿using System;
 using Items;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +8,7 @@ namespace UI.Inventory
     public class InventorySlot : MonoBehaviour
     {
         [SerializeField] private Image iconImage;
-        [SerializeField] private TextMeshProUGUI amountText;
+        [SerializeField] private Text amountText;
 
         private ItemStack _stack;
         
